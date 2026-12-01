@@ -260,7 +260,7 @@ fun PlayerScreen(vm: AppViewModel, title: String, items: List<WorkoutItem>, plan
                     contentDescription = "Demonstration of ${ex?.name ?: "exercise"}",
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.4f)
+                        .aspectRatio(if (ex?.video != null) 16f / 9f else 1.4f)
                         .clip(RoundedCornerShape(24.dp))
                 )
             }

@@ -232,7 +232,7 @@ fun EmberButton(
                 else SolidColor(MaterialTheme.colorScheme.surfaceVariant)
             )
             .clickable(enabled = enabled, interactionSource = interactionSource, indication = LocalIndication.current, onClick = onClick)
-            .padding(vertical = 16.dp),
+            .padding(horizontal = 28.dp, vertical = 16.dp),
         contentAlignment = Alignment.Center
     ) {
         Text(

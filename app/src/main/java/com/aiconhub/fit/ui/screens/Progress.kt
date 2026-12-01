@@ -84,7 +84,7 @@ fun ProgressScreen(vm: AppViewModel) {
                         }
                         Column(horizontalAlignment = Alignment.End) {
                             Text(
-                                "This week",
+                                "Last 7 days",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = Color.White.copy(alpha = 0.85f)
                             )
@@ -125,7 +125,7 @@ fun ProgressScreen(vm: AppViewModel) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     StatCard("${vm.history.size}", "Workouts", Modifier.weight(1f))
                     StatCard("${vm.totalMinutes()}", "Total min", Modifier.weight(1f))
-                    StatCard("${vm.minutesThisWeek()}", "This week", Modifier.weight(1f))
+                    StatCard("${vm.minutesThisWeek()}", "Min last 7 days", Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(14.dp))
 

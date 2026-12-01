@@ -145,7 +145,7 @@ fun SettingsScreen(vm: AppViewModel) {
                     vm.persistProfile()
                 },
                 shape = SegmentedButtonDefaults.itemShape(index = 1, count = 2)
-            ) { Text("lb, ft") }
+            ) { Text("lb, in") }
         }
         Spacer(Modifier.height(12.dp))
         OutlinedTextField(

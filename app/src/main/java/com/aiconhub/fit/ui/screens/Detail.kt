@@ -61,7 +61,7 @@ fun DetailScreen(vm: AppViewModel, exerciseId: String) {
             contentDescription = "Demonstration of ${e.name}",
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio(1.4f)
+                .aspectRatio(if (e.video != null) 16f / 9f else 1.4f)
                 .clip(RoundedCornerShape(24.dp))
         )
         if (e.videoCredit != null) {

@@ -103,7 +103,7 @@ fun HomeScreen(vm: AppViewModel) {
                 Spacer(Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     StatCard("${vm.history.size}", "Workouts", Modifier.weight(1f))
-                    StatCard("${vm.minutesThisWeek()}", "Min this week", Modifier.weight(1f))
+                    StatCard("${vm.minutesThisWeek()}", "Min last 7 days", Modifier.weight(1f))
                     StatCard("${vm.streakDays()}", "Day streak", Modifier.weight(1f))
                 }
                 Spacer(Modifier.height(14.dp))
@@ -114,7 +114,7 @@ fun HomeScreen(vm: AppViewModel) {
                 ) {
                     Column(Modifier.padding(18.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("This week", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                            Text("Last 7 days", style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
                             Text(
                                 "${vm.daysTrainedThisWeek()} of ${vm.profile.daysPerWeek} days",
                                 style = MaterialTheme.typography.labelLarge,
