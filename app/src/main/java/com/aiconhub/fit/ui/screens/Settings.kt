@@ -1,6 +1,24 @@
 package com.aiconhub.fit.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import com.aiconhub.fit.ui.ColourThemes
+import com.aiconhub.fit.ui.colorHex
+import com.aiconhub.fit.ui.ShadeRoles
+import com.aiconhub.fit.ui.shadeOverrides
+import com.aiconhub.fit.ui.withShadeOverride
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,9 +28,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -38,6 +54,7 @@ import com.aiconhub.fit.Screen
 import com.aiconhub.fit.data.ExerciseRepo
 import com.aiconhub.fit.util.Units
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun SettingsScreen(vm: AppViewModel) {
     val appContext = LocalContext.current.applicationContext
@@ -58,6 +75,7 @@ fun SettingsScreen(vm: AppViewModel) {
         )
     }
     var confirmClear by remember { mutableStateOf(false) }
+    var editingShade by remember { mutableStateOf(-1) }
 
     Column(
         modifier = Modifier
@@ -93,6 +111,105 @@ fun SettingsScreen(vm: AppViewModel) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            "Colour themes",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+        Spacer(Modifier.height(6.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ColourThemes.forEach { ct ->
+                FilterChip(
+                    selected = vm.settings.theme == ct.key,
+                    onClick = {
+                        vm.settings = vm.settings.copy(theme = ct.key, themeCustom = "")
+                        vm.persistSettings()
+                    },
+                    label = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            ct.shades.drop(2).take(3).forEach { shade ->
+                                Box(
+                                    Modifier
+                                        .padding(end = 3.dp)
+                                        .size(10.dp)
+                                        .clip(CircleShape)
+                                        .background(shade)
+                                )
+                            }
+                            Text(ct.label)
+                        }
+                    },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                    )
+                )
+            }
+        }
+        val activePalette = ColourThemes.firstOrNull { it.key == vm.settings.theme }
+        if (activePalette != null) {
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "Customise ${activePalette.label}",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onBackground
+            )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "Tap a colour to change it. Your picks stay on this phone.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            Spacer(Modifier.height(6.dp))
+            val overrides = shadeOverrides(vm.settings.themeCustom)
+            Card(
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(Modifier.padding(8.dp)) {
+                    activePalette.shades.forEachIndexed { i, base ->
+                        val current = overrides[i] ?: base
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { editingShade = i }
+                                .padding(horizontal = 10.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                Modifier
+                                    .size(28.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(current)
+                            )
+                            Spacer(Modifier.width(12.dp))
+                            Text(
+                                ShadeRoles[i],
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(
+                                colorHex(current),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+            }
+            if (vm.settings.themeCustom.isNotEmpty()) {
+                TextButton(onClick = {
+                    vm.settings = vm.settings.copy(themeCustom = "")
+                    vm.persistSettings()
+                }) { Text("Reset to ${activePalette.label} colours") }
+            }
+        }
         Spacer(Modifier.height(8.dp))
         SettingSwitchRow("High contrast", "Stronger text and background contrast.", vm.settings.highContrast) {
             vm.settings = vm.settings.copy(highContrast = it)
@@ -259,6 +376,58 @@ fun SettingsScreen(vm: AppViewModel) {
             }
         }
         Spacer(Modifier.height(32.dp))
+    }
+
+    val dialogPalette = ColourThemes.firstOrNull { it.key == vm.settings.theme }
+    if (editingShade >= 0 && dialogPalette != null) {
+        val idx = editingShade
+        val currentColor = shadeOverrides(vm.settings.themeCustom)[idx] ?: dialogPalette.shades[idx]
+        var hexInput by remember(editingShade) {
+            mutableStateOf(colorHex(currentColor).removePrefix("#"))
+        }
+        val parsed = hexInput.removePrefix("#").let { h ->
+            if (h.matches(Regex("[0-9A-Fa-f]{6}"))) Color(0xFF000000 or h.toLong(16)) else null
+        }
+        AlertDialog(
+            onDismissRequest = { editingShade = -1 },
+            title = { Text(ShadeRoles[idx]) },
+            text = {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(parsed ?: Color.Transparent)
+                        )
+                        Spacer(Modifier.width(12.dp))
+                        OutlinedTextField(
+                            value = hexInput,
+                            onValueChange = { hexInput = it.take(7) },
+                            label = { Text("Hex colour, like FF806A") },
+                            singleLine = true,
+                            isError = parsed == null,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    enabled = parsed != null,
+                    onClick = {
+                        vm.settings = vm.settings.copy(
+                            themeCustom = withShadeOverride(vm.settings.themeCustom, idx, hexInput)
+                        )
+                        vm.persistSettings()
+                        editingShade = -1
+                    }
+                ) { Text("Save") }
+            },
+            dismissButton = {
+                TextButton(onClick = { editingShade = -1 }) { Text("Cancel") }
+            }
+        )
     }
 
     if (confirmClear) {

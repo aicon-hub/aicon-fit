@@ -92,7 +92,7 @@ class ScreenshotTest {
     @Test
     fun mediaCredits() {
         val vm = vm(fresh = false)
-        vm.push(Screen.Settings)
+        vm.goRoot(Screen.Settings)
         composeRule.setContent { FitTheme(highContrast = false) { AppRoot(vm, showSplash = false) } }
         composeRule.onNodeWithText("The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.").performScrollTo()
         composeRule.waitForIdle()
@@ -158,6 +158,26 @@ class ScreenshotTest {
         composeRule.setContent { FitTheme(highContrast = false) { AppRoot(vm, showSplash = false) } }
         composeRule.waitForIdle()
         composeRule.onRoot().captureRoboImage("build/roborazzi/settings.png")
+    }
+
+    @Test
+    fun homeCyberLimeTheme() {
+        val vm = vm(fresh = false)
+        composeRule.setContent { FitTheme(theme = "lime", highContrast = false) { AppRoot(vm, showSplash = false) } }
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("build/roborazzi/theme_lime_home.png")
+    }
+
+    @Test
+    fun settingsGoldThemeCustomise() {
+        val vm = vm(fresh = false)
+        vm.settings = vm.settings.copy(theme = "gold", themeCustom = "3:C98A3A")
+        vm.goRoot(Screen.Settings)
+        composeRule.setContent { FitTheme(theme = "gold", highContrast = false, themeCustom = "3:C98A3A") { AppRoot(vm, showSplash = false) } }
+        composeRule.waitForIdle()
+        composeRule.onNodeWithText("Customise Champagne Gold").performScrollTo()
+        composeRule.waitForIdle()
+        composeRule.onRoot().captureRoboImage("build/roborazzi/theme_gold_settings.png")
     }
 
     @Test

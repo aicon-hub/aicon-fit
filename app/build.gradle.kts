@@ -12,8 +12,8 @@ android {
         applicationId = "com.aiconhub.fit"
         minSdk = 28
         targetSdk = 34
-        versionCode = 14
-        versionName = "1.0.6-test"
+        versionCode = 15
+        versionName = "1.0.7-test"
     }
 
     packaging {

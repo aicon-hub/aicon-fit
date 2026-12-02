@@ -20,6 +20,7 @@ data class Profile(
 
 data class AppSettings(
     var theme: String = "dark",
+    var themeCustom: String = "",
     var reduceMotion: Boolean = false,
     var highContrast: Boolean = false,
     var haptics: Boolean = true,
@@ -68,6 +69,7 @@ class Store(private val context: Context) {
             val s = o.optJSONObject("settings")
             if (s != null) settings = AppSettings(
                 theme = s.optString("theme", "dark"),
+                themeCustom = s.optString("themeCustom", ""),
                 reduceMotion = s.optBoolean("reduceMotion", false),
                 highContrast = s.optBoolean("highContrast", false),
                 haptics = s.optBoolean("haptics", true),
@@ -125,6 +127,7 @@ class Store(private val context: Context) {
                 .put("quizDone", profile.quizDone))
             o.put("settings", JSONObject()
                 .put("theme", settings.theme)
+                .put("themeCustom", settings.themeCustom)
                 .put("reduceMotion", settings.reduceMotion)
                 .put("highContrast", settings.highContrast)
                 .put("haptics", settings.haptics)

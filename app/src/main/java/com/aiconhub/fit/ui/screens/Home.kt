@@ -38,7 +38,7 @@ import com.aiconhub.fit.data.Curator
 import com.aiconhub.fit.data.PlanRepo
 import com.aiconhub.fit.data.Quotes
 import com.aiconhub.fit.ui.AnimImage
-import com.aiconhub.fit.ui.OrangeDeep
+import com.aiconhub.fit.ui.LocalEmber
 import com.aiconhub.fit.ui.QuoteCard
 import com.aiconhub.fit.ui.rememberEntranceProgress
 import com.aiconhub.fit.ui.WeekChart
@@ -321,6 +321,6 @@ private fun HeroButton(text: String, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = OrangeDeep)
+        colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = LocalEmber.current.deep)
     ) { Text(text, style = MaterialTheme.typography.titleSmall) }
 }

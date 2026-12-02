@@ -79,6 +79,7 @@ fun WeekChart(history: List<HistoryEntry>, todayEpochDay: Long, modifier: Modifi
                     Text("$m", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
                     Spacer(Modifier.height(2.dp))
                 }
+                val ember = LocalEmber.current
                 Box(
                     Modifier
                         .width(20.dp)
@@ -86,8 +87,8 @@ fun WeekChart(history: List<HistoryEntry>, todayEpochDay: Long, modifier: Modifi
                         .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 4.dp, bottomEnd = 4.dp))
                         .background(
                             when {
-                                m > 0 && isToday -> Orange
-                                m > 0 -> OrangeDeep.copy(alpha = 0.55f)
+                                m > 0 && isToday -> ember.mid
+                                m > 0 -> ember.deep.copy(alpha = 0.55f)
                                 else -> MaterialTheme.colorScheme.surfaceVariant
                             }
                         )
