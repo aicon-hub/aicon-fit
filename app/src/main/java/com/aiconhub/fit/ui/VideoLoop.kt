@@ -80,10 +80,7 @@ fun VideoLoop(
         factory = { ctx ->
             val host = VideoHost(ctx) { currentOnFailed() }
             host.setBackgroundColor(android.graphics.Color.TRANSPARENT)
-            val texture = TextureView(ctx).apply {
-                isOpaque = false
-                setBackgroundColor(android.graphics.Color.TRANSPARENT)
-            }
+            val texture = TextureView(ctx).apply { isOpaque = false }
             texture.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
                 override fun onSurfaceTextureAvailable(st: SurfaceTexture, width: Int, height: Int) {
                     try {
