@@ -50,11 +50,12 @@ import com.aiconhub.fit.ui.rememberEntranceProgress
 fun LibraryScreen(vm: AppViewModel) {
     var query by remember { mutableStateOf("") }
     var group by remember { mutableStateOf("All") }
-    val groups = listOf("All", "Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Glutes", "Cardio")
+    val groups = listOf("All", "Chest", "Back", "Shoulders", "Arms", "Legs", "Core", "Glutes", "Cardio", "Stretch")
     val filtered = vm.exercises.filter { e ->
         val groupOk = when (group) {
             "All" -> true
             "Cardio" -> e.category == "plyometrics"
+            "Stretch" -> e.category == "stretching"
             else -> e.group == group
         }
         groupOk && (query.isBlank() || e.name.contains(query, ignoreCase = true))

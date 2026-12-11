@@ -1,6 +1,7 @@
 package com.aiconhub.fit.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -186,6 +187,11 @@ fun SettingsScreen(vm: AppViewModel) {
                                     .size(28.dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(current)
+                                    .border(
+                                        1.dp,
+                                        MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                        RoundedCornerShape(8.dp)
+                                    )
                             )
                             Spacer(Modifier.width(12.dp))
                             Text(

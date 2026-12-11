@@ -128,6 +128,23 @@ fun PlayerScreen(vm: AppViewModel, title: String, items: List<WorkoutItem>, plan
         }
     }
 
+    fun skipExercise() {
+        buzz()
+        if (exIndex < items.size - 1) {
+            exIndex += 1
+            setNum = 1
+            phase = "work"
+            restLeft = 0
+            val next = items[exIndex]
+            secondsLeft = if (next.timed) next.seconds else 0
+        } else {
+            phase = "done"
+            beep(vm.settings.sound, doubleBeep = true)
+            val minutes = ((System.currentTimeMillis() - startedAt) / 60000L).toInt().coerceAtLeast(1)
+            vm.completeWorkout(title, minutes, items.size, planDayKey)
+        }
+    }
+
     DisposableEffect(Unit) {
         val window = (context as? Activity)?.window
         window?.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -364,6 +381,10 @@ fun PlayerScreen(vm: AppViewModel, title: String, items: List<WorkoutItem>, plan
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(if (running) "Pause" else "Resume")
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    TextButton(onClick = { skipExercise() }) {
+                        Text("Skip this exercise")
                     }
                 }
             }

@@ -6,7 +6,7 @@ no tracking. All data stays on the phone.
 
 ## Features (MVP)
 
-- 87 no-equipment exercises with animated demos and step-by-step instructions
+- 75 no-equipment exercises with animated demos and step-by-step instructions
 - 4 guided plans: Starter Full Body, Core Foundation, Sweat Express, Bodyweight Plus
 - Workout player with set, rep and rest timers, sounds and haptics
 - Custom workout builder
@@ -37,7 +37,7 @@ Unit tests:
 - Demo videos: real footage where open licensed (Pushups: public domain
   U.S. Army clip; Star Jump: Taco Fleur, CC BY-SA 4.0), and 3D demo
   animations from free-exercise-db-with-videos (MIT licence, copyright
-  2026 Arham Wani) for 16 more exercises. Full notices in LICENSES.md.
+  2026 Arham Wani) for 11 more exercises. Full notices in LICENSES.md.
   Each video carries an on-screen credit line in the app.
 - Comfortaa font: SIL Open Font License 1.1
   (https://github.com/google/fonts/tree/main/ofl/comfortaa).
